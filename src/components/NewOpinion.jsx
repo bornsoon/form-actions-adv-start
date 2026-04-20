@@ -1,9 +1,11 @@
-import { useActionState } from "react";
+import { useActionState, use } from "react";
 
-import { isUserName, isTitle, isBody } from "../util/validation";
+import { OpinionsContext } from "../store/opinions-context";
 
 export function NewOpinion() {
-  function shareOpinionAction(prevState, formData) {
+  const { addOpinion } = use(OpinionsContext);
+
+  async function shareOpinionAction(prevState, formData) {
     const userName = formData.get("userName");
     const title = formData.get("title");
     const body = formData.get("body");
@@ -33,6 +35,7 @@ export function NewOpinion() {
       };
     }
 
+    await addOpinion({ title, body, userName });
     return { errors: null };
   }
 
@@ -61,7 +64,7 @@ export function NewOpinion() {
               type="text"
               id="title"
               name="title"
-              defaultValue={formState.enteredValue?.title}
+              defaultValue={formState.enteredValues?.title}
             />
           </p>
         </div>
@@ -71,7 +74,7 @@ export function NewOpinion() {
             id="body"
             name="body"
             rows={5}
-            defaultValue={formState.enteredValue?.body}
+            defaultValue={formState.enteredValues?.body}
           ></textarea>
         </p>
 

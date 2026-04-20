@@ -1,4 +1,7 @@
-import { createContext, useEffect, useState } from 'react';
+import { createContext, useEffect, useState } from "react";
+
+const BASE_URL = import.meta.env.VITE_API_URL;
+fetch();
 
 export const OpinionsContext = createContext({
   opinions: null,
@@ -12,7 +15,7 @@ export function OpinionsContextProvider({ children }) {
 
   useEffect(() => {
     async function loadOpinions() {
-      const response = await fetch('http://localhost:3000/opinions');
+      const response = await fetch(`${BASE_URL}/opinions`);
       const opinions = await response.json();
       setOpinions(opinions);
     }
@@ -21,10 +24,10 @@ export function OpinionsContextProvider({ children }) {
   }, []);
 
   async function addOpinion(enteredOpinionData) {
-    const response = await fetch('http://localhost:3000/opinions', {
-      method: 'POST',
+    const response = await fetch(`${BASE_URL}/opinions`, {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
       body: JSON.stringify(enteredOpinionData),
     });
